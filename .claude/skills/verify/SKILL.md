@@ -34,7 +34,7 @@ agent-browser --session $S screenshot "$EV/projects-kpi.png"
 ```
 
 - 메뉴는 `navigation "포트폴리오 메뉴"`(사례·소개·이력·기술·기록·이메일), 본문은 `region`/`article` 이름과 `h1`/`h2` 제목으로 찾는다. 주소창이 `/about`·`/projects` 에서 `/#about`·`/#work` 로 307 되는 것은 정상이다.
-- 오너 로그인(`Google 계정으로 로그인` 버튼)은 **누르지 않는다**. 로그인 전용 기능(`/jobs`·`/resume`·`/edit`)은 오너 Google 계정이 필요해 이 스킬로는 로그인 전 경계까지만 증명한다.
+- 오너 로그인(`Google 계정으로 로그인` 버튼)은 **누르지 않는다**. 로그인 전용 기능(`/jobs`·`/resume`·`/edit`)의 로그인은 re-hub의 검증 로그인 경로를 쓴다(vl-rust 작업 뒤 증명). 그 전에는 로그인 전 경계까지만 증명한다.
 - `/edit` 저장, 이력서·공고 화면은 개인 정보·저장 동작이 있어 열지 않는다.
 
 ## 증거

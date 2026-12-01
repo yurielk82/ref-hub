@@ -1860,6 +1860,12 @@
       "summary": "먼저 현재 도구와 대안을 확인하고 측정·반대 근거로 판단하는 방법론입니다. 직접 만들지 않는 결정도 결과로 남기며, 측정한 사실과 추론을 구분합니다.",
       "url": "https://ref.dvsharp.com/har-eval/method",
       "category": "개발·판단 방법"
+    },
+    {
+      "title": "AI 코딩 도구로 개발·검사·배포를 돌리는 방식",
+      "summary": "서버 한 대에서 Claude Code·Codex가 같은 규칙을 읽고, 훅·검사·병합 줄·기억으로 작업을 묶는 구성입니다. 사고마다 바꾼 구조와 걷어낸 도구까지 날짜와 수치로 적었습니다.",
+      "url": "https://ref.dvsharp.com/claude-code-system",
+      "category": "개발·판단 방법"
     }
   ]
 }

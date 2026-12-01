@@ -42,6 +42,11 @@ const MANUAL_DETAILS: Record<string, Omit<Manual, "slug" | "title">> = {
       "도구를 만들지, 들일지, 유지할지 측정과 교차 감사로 정하는 평가 방법",
     projectSlug: "har-eval",
   },
+  "claude-code-system": {
+    description:
+      "서버 한 대에서 Claude Code·Codex로 개발·검사·배포를 돌리는 방식과 그 근거",
+    projectSlug: "claude-dotfiles",
+  },
 };
 
 function readTitle(entry: unknown, fallback: string): string {

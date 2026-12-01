@@ -9,7 +9,7 @@
 ## 문서 흐름
 
 - csoweb·kpis-dsr-api·ev-motor-reliability 매뉴얼은 각 저장소의 `docs/manual/`이 원본이다. 그 저장소에서 고친 뒤 여기서 `git submodule update --remote repos/<project>` → `pnpm run sync`(`scripts/sync-docs.mjs`가 `content/<project>/`로 복사)한다.
-- `content/pharmkpi/`·`content/corerx/`·`content/edi-verification/`·`content/har-eval/`은 이 저장소에서 직접 편집한다.
+- `content/pharmkpi/`·`content/corerx/`·`content/edi-verification/`·`content/har-eval/`·`content/claude-code-system/`은 이 저장소에서 직접 편집한다.
 - 탐색 항목을 바꾸면 같은 폴더의 `_meta.tsx`도 함께 고친다. studiogo는 숨김이다(submodule만 보존).
 - 매뉴얼은 공개 문서다. 비밀 값·포트·서버 경로·서비스 유닛 이름·사내망 접근 방식·거래처·직원 이름·금액을 싣지 않는다. 운영 화면은 re-hub가 순수 마크다운만 그리므로 JSX 컴포넌트·HTML 태그를 쓰지 않는다.
 - 운영에 내려면 이 저장소 병합 뒤 `content/`를 re-hub `content/`로 복사하고 re-hub에서 `python3 tools/docs/pagemap.py`로 탐색 지도를 다시 만든다. 매뉴얼 목록(`/docs`)의 설명은 `data/manuals.ts`와 re-hub `data/manuals.json`에 같이 있다.

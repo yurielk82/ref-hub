@@ -2,6 +2,7 @@ import type { MetaRecord } from "nextra";
 
 const meta: MetaRecord = {
   index: "한눈에 보기",
+  system: "전체 구성",
   server: "서버 한 대에서 운영하기",
   wiki: "운영 위키",
   db: "DB",

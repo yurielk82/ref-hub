@@ -1294,7 +1294,13 @@
         "Git Hooks",
         "RAG Memory"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "시스템 전체 구성",
+          "url": "/docs/claude-code-system/system"
+        },
+        { "label": "코드 품질", "url": "/docs/claude-code-system/quality" }
+      ],
       "image": "",
       "imageAlt": "",
       "art": "flow",

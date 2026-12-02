@@ -25,4 +25,4 @@ agent-browser --session $S close
 ## Gotchas
 
 - 끝 상태: 307 과 로그인 화면. Google 로그인 버튼은 누르지 않는다.
-- **오너 계정 필요**: 로그인 뒤 공고 모음·이력서 버전·DOCX 내려받기·`/edit` 저장은 이 스킬로 증명하지 못한다(비밀번호 로그인 없음, 허용 목록 Google 계정만). 개인 정보와 저장 동작이 있어 열지 않는다.
+- 운영 로그인은 이 저장소(Next)가 아니라 re-hub Rust 서버가 낸다(공개 응답에 `X-Powered-By` 없음). 이 저장소에는 비밀번호 로그인이 없다. 로그인 뒤 화면은 re-hub 의 검증 로그인(읽기 전용 역할: 이력서·공고 보기만, 편집·저장·공유·내려받기 없음, `/resume/download` 403)으로 `~/GitHub/re-hub/.claude/skills/verify/drive-reader.sh` 가 증명한다. 이 스킬은 로그인 전 경계까지다.

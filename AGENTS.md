@@ -1,6 +1,6 @@
 # ref-hub
 
-포트폴리오 + 프로젝트 레퍼런스 사이트(ref.dvsharp.com, 공개). 포트폴리오는 두 트랙이다. `/`는 제약사 영업관리 지원용, `/ax`는 업무 자동화·AX 직무용이며 같은 사실(`data/work-history.ts`·`data/ax-cases/`)을 다른 관점으로 보여 준다. 메뉴는 트랙마다 따로 두고(`components/portfolio/nav.tsx`), 서로 링크하지 않는다. 하위 경로는 프로젝트별 Nextra 매뉴얼이다. DB는 없다.
+포트폴리오 + 프로젝트 레퍼런스 사이트(ref.dvsharp.com, 공개). 공개 포트폴리오는 AX 하나가 기본(`/`)이다(2026-11-18 영업관리 트랙을 AX에 합침, re-hub #46). 지원처별 첫 화면은 하위 주소로 둔다(`/pharma` 제약 영업관리·영업기획, `/fde` FDE·AI 엔지니어, 오너 2026-12-02). 하위 주소는 사례 13개를 함께 쓰고 첫 화면 문구·성과 숫자·대표 사례 순서만 다르며, 원본은 `data/selected-portfolio/portfolio-ax.json`의 `audiences`다. 사례 사실의 원본은 `data/work-history.ts`·`data/ax-cases/`다. 하위 경로는 프로젝트별 Nextra 매뉴얼이다. DB는 없다.
 
 운영 화면은 이 저장소를 Rust로 옮긴 `~/GitHub/re-hub`가 낸다(2026-11-16 전환). 이 저장소는 문구·자료·이미지의 원본이다. 공개 주소는 2026-11-18부터 yurielk82.github.io다(오너 결정). re-hub가 방문자 화면을 정적 사본으로 떠서 그 저장소에 올리고, ref.dvsharp.com은 로그인·편집·이력서·공고만 맡으며 익명 방문자를 사본으로 넘긴다(re-hub `AGENTS.md`).
 

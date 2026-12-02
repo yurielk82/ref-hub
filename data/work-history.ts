@@ -1,6 +1,6 @@
 /**
  * 영업관리 경력 문안의 원본. 현재 진행 중인 개선과 확인된 성과를 구분한다.
- * 근거: 사용자 확인(2026-10-26), 프로젝트 README·git log, wiki 프로젝트 문서.
+ * 근거: 사용자 확인(2026-10-26, CSO 정산서 배포 기간은 2026-12-02), 프로젝트 README·git log, wiki 프로젝트 문서.
  * CSO는 데이터 처리·시스템 구축 범위이며 정산 운영 실무로 표현하지 않는다.
  */
 export interface WorkChapter {
@@ -173,6 +173,7 @@ export const WORK_CHAPTERS: readonly WorkChapter[] = [
     ],
     results: [
       "데이터 처리·시스템 구축 수행",
+      "정산서 배포 2~3일 → 당일",
       "자체 포털은 프로엠알 도입에 따라 2026년 9월 운영 중지",
     ],
     projects: ["csoweb"],

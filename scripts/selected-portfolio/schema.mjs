@@ -128,6 +128,7 @@ export function validatePortfolio(data) {
     const homeShot = (value, key) => {
       if (!obj(value, key, ["projectId", "src"])) return;
       str(value.projectId, `${key}.projectId`);
+      projectRefs([value.projectId], `${key}.projectId`);
       str(value.src, `${key}.src`);
       const shown = (data.projects ?? []).find(
         (p) => p?.id === value.projectId,
@@ -186,15 +187,50 @@ export function validatePortfolio(data) {
           );
         else if (
           [
-            "docs",
-            "projects",
-            "about",
-            "login",
-            "ax",
-            "jobs",
-            "resume",
-            "edit",
-            "auth",
+            ...[
+              "docs",
+              "projects",
+              "about",
+              "login",
+              "ax",
+              "jobs",
+              "resume",
+              "edit",
+              "auth",
+            ],
+            ...[
+              "pharmkpi",
+              "csoweb",
+              "kpis-dsr-api",
+              "ev-motor-reliability",
+              "corerx",
+            ],
+            ...[
+              "edi-verification",
+              "har-eval",
+              "claude-code-system",
+              "studiogo",
+            ],
+            ...[
+              "accounting-ledger",
+              "monthly-sales-reports",
+              "market-analysis",
+            ],
+            ...[
+              "sales-hq-sfe",
+              "sales-hq-snop",
+              "sales-strategy-portal",
+              "pharmkpi-exec",
+            ],
+            ...[
+              "erp-spec",
+              "srt",
+              "team-pulse",
+              "naver-place-collector",
+              "apinfy-lab",
+            ],
+            ...["claude-dotfiles"],
+            ...(data.projects ?? []).map((project) => project?.id),
           ].includes(audience.id)
         )
           fail(`${at}.id`, "이미 쓰는 주소입니다.");
@@ -206,6 +242,11 @@ export function validatePortfolio(data) {
         identity(audience.identity, `${at}.identity`);
         metrics(audience.metrics, `${at}.metrics`);
         projectRefs(audience.featured, `${at}.featured`);
+        if (Array.isArray(audience.featured))
+          audience.featured.forEach((id, i) => {
+            if (audience.featured.indexOf(id) !== i)
+              fail(`${at}.featured[${i}]`, "같은 사례가 두 번 들어 있습니다.");
+          });
         if (audience.homeShot !== undefined)
           homeShot(audience.homeShot, `${at}.homeShot`);
       });

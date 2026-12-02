@@ -78,6 +78,19 @@ export type Saying = {
   source: string;
   url: string;
 };
+export type Metric = { value: string; label: string; projectId?: string };
+/** 지원처별 첫 화면(/<id>). 사례는 공유하고 첫 화면 문구·성과·대표 사례 순서만 다르다. */
+export type Audience = {
+  id: string;
+  title: string;
+  description: string;
+  headline: string;
+  identity: { title: string; detail: string };
+  intro: string;
+  metrics: Metric[];
+  featured: string[];
+  homeShot?: { projectId: string; src: string };
+};
 export type PortfolioData = {
   site: { title: string; description: string; example: boolean };
   profile: {
@@ -94,6 +107,8 @@ export type PortfolioData = {
     homeShot?: { projectId: string; src: string };
     /** 홈 제목 아래 누구인지 한 줄(회사 이름 없이)과 작은 줄. */
     identity?: { title: string; detail: string };
+    /** 첫 화면 성과 숫자. */
+    metrics?: Metric[];
     focus?: {
       title: string;
       description: string;
@@ -111,4 +126,5 @@ export type PortfolioData = {
   projects: Project[];
   skills: PortfolioSkill[];
   writing: { title: string; summary: string; url: string; category?: string }[];
+  audiences?: Audience[];
 };

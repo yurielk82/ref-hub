@@ -88,13 +88,12 @@ export function validatePortfolio(data) {
         fail(at, "공개된 프로젝트의 id를 입력하세요.");
     });
   if (
-    !obj(data, "portfolio", [
-      "site",
-      "profile",
-      "projects",
-      "skills",
-      "writing",
-    ])
+    !obj(
+      data,
+      "portfolio",
+      ["site", "profile", "projects", "skills", "writing"],
+      ["audiences"],
+    )
   )
     return errors;
   if (obj(data.site, "site", ["title", "description", "example"])) {
@@ -117,6 +116,7 @@ export function validatePortfolio(data) {
         "headlineSayings",
         "homeShot",
         "identity",
+        "metrics",
         "focus",
         "results",
       ],
@@ -125,24 +125,90 @@ export function validatePortfolio(data) {
     for (const key of ["headline", "headlineNote"])
       if (data.profile[key] !== undefined)
         str(data.profile[key], `profile.${key}`);
-    if (
-      data.profile.homeShot !== undefined &&
-      obj(data.profile.homeShot, "profile.homeShot", ["projectId", "src"])
-    ) {
-      str(data.profile.homeShot.projectId, "profile.homeShot.projectId");
-      str(data.profile.homeShot.src, "profile.homeShot.src");
+    const homeShot = (value, key) => {
+      if (!obj(value, key, ["projectId", "src"])) return;
+      str(value.projectId, `${key}.projectId`);
+      str(value.src, `${key}.src`);
       const shown = (data.projects ?? []).find(
-        (p) => p?.id === data.profile.homeShot.projectId,
+        (p) => p?.id === value.projectId,
       );
       const srcs = (shown?.sections ?? []).flatMap((s) =>
         (s?.screens ?? []).map((screen) => screen?.src),
       );
-      if (!srcs.includes(data.profile.homeShot.src))
-        fail(
-          "profile.homeShot.src",
-          "그 사례 캡처 중 하나의 src를 입력하세요.",
-        );
-    }
+      if (!srcs.includes(value.src))
+        fail(`${key}.src`, "그 사례 캡처 중 하나의 src를 입력하세요.");
+    };
+    const identity = (value, key) => {
+      if (!obj(value, key, ["title", "detail"])) return;
+      str(value.title, `${key}.title`);
+      str(value.detail, `${key}.detail`);
+    };
+    const metrics = (value, key) =>
+      list(value, key, (item, at) => {
+        if (!obj(item, at, ["value", "label"], ["projectId"])) return;
+        str(item.value, `${at}.value`);
+        str(item.label, `${at}.label`);
+        if (item.projectId !== undefined)
+          projectRefs([item.projectId], `${at}.projectId`);
+      });
+    if (data.profile.homeShot !== undefined)
+      homeShot(data.profile.homeShot, "profile.homeShot");
+    if (data.profile.metrics !== undefined)
+      metrics(data.profile.metrics, "profile.metrics");
+    const audienceIds = new Set();
+    if (data.audiences !== undefined)
+      list(data.audiences, "audiences", (audience, at) => {
+        if (
+          !obj(
+            audience,
+            at,
+            [
+              "id",
+              "title",
+              "description",
+              "headline",
+              "identity",
+              "intro",
+              "metrics",
+              "featured",
+            ],
+            ["homeShot"],
+          )
+        )
+          return;
+        if (
+          typeof audience.id !== "string" ||
+          !/^[a-z][a-z0-9-]*$/.test(audience.id)
+        )
+          fail(
+            `${at}.id`,
+            "영문 소문자·숫자·하이픈으로 된 주소 이름을 입력하세요.",
+          );
+        else if (
+          [
+            "docs",
+            "projects",
+            "about",
+            "login",
+            "ax",
+            "jobs",
+            "resume",
+            "edit",
+            "auth",
+          ].includes(audience.id)
+        )
+          fail(`${at}.id`, "이미 쓰는 주소입니다.");
+        else if (audienceIds.has(audience.id))
+          fail(`${at}.id`, "주소 이름이 겹칩니다.");
+        audienceIds.add(audience.id);
+        for (const field of ["title", "description", "headline", "intro"])
+          str(audience[field], `${at}.${field}`);
+        identity(audience.identity, `${at}.identity`);
+        metrics(audience.metrics, `${at}.metrics`);
+        projectRefs(audience.featured, `${at}.featured`);
+        if (audience.homeShot !== undefined)
+          homeShot(audience.homeShot, `${at}.homeShot`);
+      });
     if (
       data.profile.headlineSayings !== undefined &&
       obj(data.profile.headlineSayings, "profile.headlineSayings", [

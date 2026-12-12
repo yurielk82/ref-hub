@@ -11,7 +11,6 @@ _Auto-generated. Do NOT edit between AUTO markers - content will be regenerated.
 ```
 ref-hub/  (31 files)
   .circleci/  (1 files)
-  .github/  (1 files)
   .impeccable/  (1 files)
     mocks/  (2 files)
     surfaces/  (1 files)
